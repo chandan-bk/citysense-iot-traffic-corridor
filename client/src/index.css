@@ -1,0 +1,147 @@
+/* CitySense - High-Tech SCADA & Smart City Command Center Styling */
+:root {
+  --bg-deep: #070a13;
+  --bg-surface: #0e1526;
+  --bg-card: rgba(18, 27, 47, 0.85);
+  --border-card: rgba(56, 189, 248, 0.15);
+  --border-glow: rgba(6, 182, 212, 0.4);
+  --cyan-glow: #06b6d4;
+  --emerald-glow: #10b981;
+  --amber-glow: #f59e0b;
+  --crimson-glow: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-deep);
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.08) 0%, transparent 60%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+  color: #f1f5f9;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+code, pre, .font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #090d18;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Glassmorphic SCADA card */
+.scada-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-card);
+  border-radius: 10px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scada-card:hover {
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+.scada-card-glow-cyan {
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
+  border-color: rgba(6, 182, 212, 0.4);
+}
+
+.scada-card-glow-amber {
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.scada-card-glow-crimson {
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+/* Status Badges */
+.badge-online {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.badge-warning {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.badge-critical {
+  background: rgba(239, 68, 68, 0.18);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  animation: pulse-border 1.8s infinite;
+}
+
+.badge-disconnected {
+  background: rgba(148, 163, 184, 0.12);
+  color: #94a3b8;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+@keyframes pulse-border {
+  0%, 100% { border-color: rgba(239, 68, 68, 0.4); }
+  50% { border-color: rgba(239, 68, 68, 0.9); box-shadow: 0 0 10px rgba(239, 68, 68, 0.3); }
+}
+
+/* Traffic Signal Light Spheres */
+.signal-lamp {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin: 2px 0;
+  transition: all 0.15s ease-in-out;
+}
+
+.signal-red-active {
+  background: #ef4444;
+  box-shadow: 0 0 12px #ef4444, inset 0 0 4px #fee2e2;
+}
+.signal-red-dim {
+  background: #3f1212;
+  opacity: 0.45;
+}
+
+.signal-yellow-active {
+  background: #f59e0b;
+  box-shadow: 0 0 12px #f59e0b, inset 0 0 4px #fef3c7;
+}
+.signal-yellow-dim {
+  background: #3c290d;
+  opacity: 0.45;
+}
+
+.signal-green-active {
+  background: #10b981;
+  box-shadow: 0 0 12px #10b981, inset 0 0 4px #d1fae5;
+}
+.signal-green-dim {
+  background: #0f3526;
+  opacity: 0.45;
+}
